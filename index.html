@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Genetic Autoimmune Detection System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px;
+      background-color: #f4f4f4;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      max-width: 400px;
+      margin: auto;
+    }
+    .risk {
+      padding: 10px;
+      margin: 20px 0;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+    }
+    .low { background-color: green; }
+    .medium { background-color: orange; }
+    .high { background-color: red; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2 id="disease">Loading...</h2>
+    <div id="riskLevel" class="risk">Risk Level</div>
+    <p id="precautions">Fetching precautions...</p>
+  </div>
+
+  <script>
+    // Sample data for diseases
+    const data = {
+      "diabetes": {
+        "low": "Maintain healthy diet, exercise regularly, monitor blood sugar.",
+        "medium": "Control diet strictly, exercise, regular checkups required.",
+        "high": "Medical consultation needed, strict diet & lifestyle changes."
+      },
+      "arthritis": {
+        "low": "Exercise joints, maintain good posture, avoid injury.",
+        "medium": "Physiotherapy recommended, regular exercises.",
+        "high": "Consult doctor, possible medication, therapy required."
+      },
+      "celiac": {
+        "low": "Avoid gluten when possible, maintain healthy gut diet.",
+        "medium": "Strict gluten-free diet recommended.",
+        "high": "Immediate doctor consultation, strict gluten-free lifestyle."
+      },
+      "healthy": {
+        "none": "No disease detected. Keep up healthy lifestyle!"
+      }
+    };
+
+    // Extract parameters from URL
+    const params = new URLSearchParams(window.location.search);
+    const disease = params.get("disease") || "healthy";
+    const risk = params.get("risk") || "none";
+
+    // Update webpage
+    document.getElementById("disease").innerText = 
+      disease === "healthy" ? "No Disease Detected" : disease.toUpperCase() + " Detected";
+
+    const riskDiv = document.getElementById("riskLevel");
+    if(risk === "low") { riskDiv.className = "risk low"; riskDiv.innerText = "Low Risk"; }
+    else if(risk === "medium") { riskDiv.className = "risk medium"; riskDiv.innerText = "Medium Risk"; }
+    else if(risk === "high") { riskDiv.className = "risk high"; riskDiv.innerText = "High Risk"; }
+    else { riskDiv.style.display = "none"; }
+
+    // Show precautions
+    document.getElementById("precautions").innerText = data[disease][risk] || "No precautions available.";
+  </script>
+
+</body>
+</html>
